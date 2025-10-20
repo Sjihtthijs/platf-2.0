@@ -1,0 +1,228 @@
+[gd_scene load_steps=15 format=3 uid="uid://beskbq3m4vpya"]
+
+[ext_resource type="PackedScene" uid="uid://cyti38f0lagf2" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="1_lndkr"]
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="3_ri2yq"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="4_peesg"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="5_aitf4"]
+[ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="6_kqysg"]
+[ext_resource type="Script" uid="uid://dqgoywiwj814t" path="res://Scripts/GameManager.gd" id="7_ggwjr"]
+[ext_resource type="Script" uid="uid://b6q5jsydlyqkd" path="res://Scripts/GameUI.gd" id="8_guijc"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="9_m5qt8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gs0qk"]
+texture = ExtResource("5_aitf4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 16, -32, 16)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 0, -32, 0)
+2:5/0 = 0
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:0/0 = 0
+4:1/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ywwrl"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_gs0qk")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3xfg0"]
+texture = ExtResource("5_aitf4")
+0:16/next_alternative_id = 2
+0:16/0 = 0
+0:17/next_alternative_id = 2
+0:17/0 = 0
+0:18/next_alternative_id = 2
+0:18/0 = 0
+0:19/next_alternative_id = 2
+0:19/0 = 0
+1:16/next_alternative_id = 2
+1:16/0 = 0
+1:17/next_alternative_id = 2
+1:17/0 = 0
+1:18/next_alternative_id = 2
+1:18/0 = 0
+1:19/next_alternative_id = 2
+1:19/0 = 0
+2:16/next_alternative_id = 2
+2:16/0 = 0
+2:17/next_alternative_id = 2
+2:17/0 = 0
+2:18/next_alternative_id = 2
+2:18/0 = 0
+2:19/next_alternative_id = 2
+2:19/0 = 0
+3:16/next_alternative_id = 2
+3:16/0 = 0
+3:17/next_alternative_id = 2
+3:17/0 = 0
+3:18/next_alternative_id = 2
+3:18/0 = 0
+3:19/next_alternative_id = 2
+3:19/0 = 0
+4:16/0 = 0
+4:17/0 = 0
+4:18/0 = 0
+4:19/0 = 0
+5:16/0 = 0
+5:17/0 = 0
+5:18/0 = 0
+5:19/0 = 0
+6:16/0 = 0
+6:17/0 = 0
+6:18/0 = 0
+6:19/0 = 0
+7:16/0 = 0
+7:17/0 = 0
+7:18/0 = 0
+7:19/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lndkr"]
+physics_layer_0/collision_layer = 7
+sources/0 = SubResource("TileSetAtlasSource_3xfg0")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rndpx"]
+texture = ExtResource("5_aitf4")
+texture_region_size = Vector2i(64, 64)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 0, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_2fcbi"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_rndpx")
+
+[node name="Level_01" type="Node2D"]
+
+[node name="LevelFinishDoor" parent="." instance=ExtResource("1_lndkr")]
+z_index = 1
+position = Vector2(1304, 400)
+
+[node name="Player" parent="." instance=ExtResource("3_ri2yq")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(16, 36)
+limit_left = 0
+limit_bottom = 705
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("4_peesg")]
+position = Vector2(576, 406)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("4_peesg")]
+position = Vector2(712, 353)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("4_peesg")]
+position = Vector2(844, 408)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Ground" type="TileMap" parent="Level" groups=["Ground"]]
+tile_set = SubResource("TileSet_ywwrl")
+format = 2
+layer_0/tile_data = PackedInt32Array(458752, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0, 458756, 0, 0, 196610, 0, 0, 196613, 0, 0, 196611, 131072, 1610612740, 196612, 131072, 1342177284)
+
+[node name="Ladder" type="TileMap" parent="Level" groups=["Ladder"]]
+tile_set = SubResource("TileSet_lndkr")
+format = 2
+layer_0/tile_data = PackedInt32Array(1572878, 262144, 16, 1638414, 262144, 17, 1703950, 262144, 18, 1769486, 262144, 19, 1572879, 327680, 16, 1638415, 327680, 17, 1703951, 327680, 18, 1769487, 327680, 19, 1572880, 393216, 16, 1638416, 393216, 17, 1703952, 393216, 18, 1769488, 393216, 19, 1572881, 458752, 16, 1638417, 458752, 17, 1703953, 458752, 18, 1769489, 458752, 19, 1310734, 262144, 16, 1376270, 262144, 17, 1441806, 262144, 18, 1507342, 262144, 19, 1310735, 327680, 16, 1376271, 327680, 17, 1441807, 327680, 18, 1507343, 327680, 19, 1310736, 393216, 16, 1376272, 393216, 17, 1441808, 393216, 18, 1507344, 393216, 19, 1310737, 458752, 16, 1376273, 458752, 17, 1441809, 458752, 18, 1507345, 458752, 19, 1048590, 262144, 16, 1114126, 262144, 17, 1179662, 262144, 18, 1245198, 262144, 19, 1048591, 327680, 16, 1114127, 327680, 17, 1179663, 327680, 18, 1245199, 327680, 19, 1048592, 393216, 16, 1114128, 393216, 17, 1179664, 393216, 18, 1245200, 393216, 19, 1048593, 458752, 16, 1114129, 458752, 17, 1179665, 458752, 18, 1245201, 458752, 19, 786446, 262144, 16, 851982, 262144, 17, 917518, 262144, 18, 983054, 262144, 19, 786447, 327680, 16, 851983, 327680, 17, 917519, 327680, 18, 983055, 327680, 19, 786448, 393216, 16, 851984, 393216, 17, 917520, 393216, 18, 983056, 393216, 19, 786449, 458752, 16, 851985, 458752, 17, 917521, 458752, 18, 983057, 458752, 19, 524302, 0, 16, 589838, 0, 17, 655374, 0, 18, 720910, 0, 19, 524303, 65536, 16, 589839, 65536, 17, 655375, 65536, 18, 720911, 65536, 19, 524304, 131072, 16, 589840, 131072, 17, 655376, 131072, 18, 720912, 131072, 19, 524305, 196608, 16, 589841, 196608, 17, 655377, 196608, 18, 720913, 196608, 19)
+
+[node name="Traps" type="TileMap" parent="Level" groups=["Traps"]]
+tile_set = SubResource("TileSet_2fcbi")
+format = 2
+layer_0/tile_data = PackedInt32Array(458757, 0, 5, 458758, 0, 5)
+
+[node name="SpawnPoint" type="Marker2D" parent="Level"]
+unique_name_in_owner = true
+position = Vector2(174, 383)
+
+[node name="TutorialText" type="Node2D" parent="."]
+
+[node name="Movement" type="Label" parent="TutorialText"]
+offset_left = 264.0
+offset_top = 336.0
+offset_right = 542.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_kqysg")
+theme_override_font_sizes/font_size = 32
+text = "A & D To Move
+Spacebar To Jump"
+
+[node name="SetNextScene" type="Label" parent="TutorialText"]
+offset_left = 808.0
+offset_top = 256.0
+offset_right = 1239.0
+offset_bottom = 382.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_kqysg")
+theme_override_font_sizes/font_size = 32
+text = "Level Finish
+Set the next scene
+from \"LevelFinishDoor\" Area"
+
+[node name="GameManager" type="Node2D" parent="."]
+script = ExtResource("7_ggwjr")
+
+[node name="UserInterface" type="CanvasLayer" parent="."]
+
+[node name="GameUI" type="Control" parent="UserInterface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_guijc")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 116.0
+offset_bottom = 116.0
+texture = ExtResource("9_m5qt8")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104.0
+offset_top = 42.0
+offset_right = 148.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_kqysg")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
