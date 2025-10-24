@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3 uid="uid://2fseefqarqev"]
+
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="1_pfvuk"]
+[ext_resource type="Script" uid="uid://jygnu1at257y" path="res://Scenes/Prefabs/key.gd" id="1_x6hj8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6hj8"]
+size = Vector2(48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtrl4"]
+atlas = ExtResource("1_pfvuk")
+region = Rect2(448, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgefh"]
+atlas = ExtResource("1_pfvuk")
+region = Rect2(576, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ask2a"]
+atlas = ExtResource("1_pfvuk")
+region = Rect2(640, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nk81"]
+atlas = ExtResource("1_pfvuk")
+region = Rect2(512, 256, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oqoxo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtrl4")
+}],
+"loop": true,
+"name": &"Blue_Key",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgefh")
+}],
+"loop": true,
+"name": &"Green_Key",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ask2a")
+}],
+"loop": true,
+"name": &"Red_Key",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nk81")
+}],
+"loop": true,
+"name": &"Yellow_Key",
+"speed": 5.0
+}]
+
+[node name="Key" type="Area2D"]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("1_x6hj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_x6hj8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oqoxo")
+animation = &"Yellow_Key"

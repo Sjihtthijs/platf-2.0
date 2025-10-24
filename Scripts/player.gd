@@ -9,6 +9,9 @@ extends CharacterBody2D
 @export var max_jump_count : int = 2
 var jump_count : int = 2
 var On_Ladder = false
+var is_Jumping = false
+var Game_Time = 0
+var Jump_Time = 0
 
 @export_category("Toggle Functions") # Double jump feature is disable by default (Can be toggled from inspector)
 @export var double_jump : = false
@@ -27,33 +30,47 @@ func _process(_delta):
 	movement()
 	player_animations()
 	flip_player()
+	_ladder_detect()
+	Game_Time = Time.get_ticks_msec()
 	
 # --------- CUSTOM FUNCTIONS ---------- #
+
+func _ladder_detect():
+	# print("Test")
+	if $Ladder_detect_ray.is_colliding():
+		On_Ladder = true
+	else:
+		On_Ladder = false
 
 # <-- Player Movement Code -->
 func movement():
 	# Gravity
-	if !is_on_floor():
+	if !is_on_floor() and !On_Ladder:
 		velocity.y += gravity
-	elif is_on_floor():
+	elif is_on_floor() or On_Ladder and Game_Time - Jump_Time > 50:
 		jump_count = max_jump_count
-	
+		velocity.y = 0
+	if is_on_floor():
+		is_Jumping = false
+		
 	handle_jumping()
+	
+	print(is_Jumping)
 	
 	# Move Player
 	var inputAxis = Input.get_axis("Left", "Right")
 	velocity = Vector2(inputAxis * move_speed, velocity.y)
-	if On_Ladder:
-		print(On_Ladder)
-		var vinputAxis = Input.is_action_pressed("up")
-		print(vinputAxis)
-		velocity = Vector2(inputAxis * move_speed, vinputAxis * jump_force/2)
+	if On_Ladder and Game_Time - Jump_Time > 50:
+		# print(On_Ladder)
+		var vinputAxis = Input.get_axis("Up", "Down")
+		# print(int(vinputAxis))
+		velocity = Vector2(inputAxis * move_speed, vinputAxis * jump_force/2 + velocity.y)
 	move_and_slide()
 
 # Handles jumping functionality (double jump or single jump, can be toggled from inspector)
 func handle_jumping():
 	if Input.is_action_just_pressed("Jump"):
-		if is_on_floor() and !double_jump:
+		if (is_on_floor() or On_Ladder) and !double_jump:
 			jump()
 		elif double_jump and jump_count > 0:
 			jump()
@@ -64,6 +81,8 @@ func jump():
 	jump_tween()
 	AudioManager.jump_sfx.play()
 	velocity.y = -jump_force
+	is_Jumping = true
+	Jump_Time = Time.get_ticks_msec()
 
 # Handle Player Animations
 func player_animations():
@@ -75,7 +94,9 @@ func player_animations():
 			player_sprite.play("Walk", 1.5)
 		else:
 			player_sprite.play("Idle")
-	else:
+	elif On_Ladder and Game_Time - Jump_Time > 50:
+		player_sprite.play("Climbing", .55)
+	elif !On_Ladder:
 		player_sprite.play("Jump")
 
 # Flip player sprite based on X velocity
@@ -114,6 +135,3 @@ func _on_collision_body_entered(_body):
 		AudioManager.death_sfx.play()
 		death_particles.emitting = true
 		death_tween()
-	elif _body.is_in_group("Ladder"):
-		print("ladder")
-		On_Ladder = true

@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://c0r07dgsqnh3e"]
+
+[ext_resource type="Script" uid="uid://c3y6p55lcltub" path="res://Scenes/Prefabs/door_lock.gd" id="1_ucri2"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="1_y356x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucri2"]
+atlas = ExtResource("1_y356x")
+region = Rect2(384, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nivi0"]
+atlas = ExtResource("1_y356x")
+region = Rect2(512, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gkgh"]
+atlas = ExtResource("1_y356x")
+region = Rect2(576, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqte1"]
+atlas = ExtResource("1_y356x")
+region = Rect2(448, 320, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmcvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucri2")
+}],
+"loop": true,
+"name": &"Blue_Door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nivi0")
+}],
+"loop": true,
+"name": &"Green_Door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gkgh")
+}],
+"loop": true,
+"name": &"Red_Door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqte1")
+}],
+"loop": true,
+"name": &"Yellow_Door",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j15h6"]
+size = Vector2(64, 64)
+
+[node name="DoorLock" type="Area2D" groups=["Lock"]]
+collision_layer = 256
+collision_mask = 256
+script = ExtResource("1_ucri2")
+Door_Color = "Red"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_xmcvu")
+animation = &"Green_Door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_j15h6")
